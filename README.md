@@ -9,6 +9,13 @@ the list on import and adds semantic search on top of it.
 
 **Stack:** Python, FastAPI, SQLite, NumPy, sentence-transformers, JavaScript, CSS, pytest
 
+## Screenshot
+
+![LeadLens after importing the sample file and searching for heating and air conditioning repair](docs/search.png)
+
+Shown running in keyword fallback mode. With the sentence-transformers model
+the ranking is by meaning, so the scores differ.
+
 ## What it does
 
 1. **Import.** Upload a CSV. Names and emails are normalized, broken emails
