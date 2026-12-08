@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeadLens</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>LeadLens</h1>
+    <p>Clean a lead list, then search it by meaning.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>1. Import a CSV</h2>
+      <p class="hint">Needs <code>name</code> and <code>email</code> columns. Optional:
+        <code>company</code>, <code>title</code>, <code>industry</code>, <code>description</code>.</p>
+      <div class="row">
+        <input type="file" id="file" accept=".csv,text/csv">
+        <button id="import-button">Import and clean</button>
+      </div>
+      <div id="report" class="report" hidden></div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Search</h2>
+      <form id="search-form" class="row">
+        <input type="search" id="query" placeholder="e.g. companies that fix air conditioners" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+      <p id="message" class="hint"></p>
+      <table>
+        <thead>
+          <tr><th>Match</th><th>Name</th><th>Title</th><th>Company</th><th>Industry</th><th>Email</th></tr>
+        </thead>
+        <tbody id="results"></tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span id="count"></span>
+      <a href="/export.csv">Download cleaned CSV</a>
+      <button id="clear-button" class="quiet">Clear all leads</button>
+    </footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
